@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>70 Años - Colegio Teófilo Roberto Potes</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            overflow-x: hidden;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><polygon fill="%23ffffff08" points="0,0 1000,300 1000,1000 0,700"/></svg>');
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+        }
+
+        .hero-content {
+            z-index: 2;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: slideInDown 1s ease-out;
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+            animation: slideInUp 1s ease-out 0.5s both;
+        }
+
+        @keyframes slideInDown {
+            from { transform: translateY(-100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes slideInUp {
+            from { transform: translateY(100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .section {
+            padding: 3rem 1.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #2c3e50;
+            position: relative;
+        }
+
+        .section h2::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 0;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background: linear-gradient(to bottom, #667eea, #764ba2);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+            border-radius: 3px;
+        }
+
+        .timeline-item {
+            padding: 15px 30px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            right: -14px;
+            background: white;
+            border: 4px solid #667eea;
+            top: 20px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+
+        .timeline-item:nth-child(even)::after {
+            left: -13px;
+        }
+
+        .timeline-content {
+            padding: 1.5rem 2rem;
+            background: white;
+            position: relative;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .timeline-content h3 {
+            color: #667eea;
+            margin-bottom: 0.8rem;
+            font-size: 1.2rem;
+        }
+
+        .timeline-content p {
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .media-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+            padding: 0 1rem;
+        }
+
+        .media-item {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .media-item:hover {
+            transform: scale(1.02);
+        }
+
+        .media-placeholder {
+            height: 180px;
+            background: linear-gradient(45deg, #f8f9fa, #e9ecef);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6c757d;
+            font-style: italic;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .media-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .media-item:hover .media-placeholder img {
+            transform: scale(1.1);
+        }
+
+        .media-caption {
+            padding: 1rem;
+            text-align: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+            line-height: 1.3;
+        }
+
+        .presente-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: start;
+            margin-top: 2rem;
+        }
+
+        .presente-text {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1rem;
+            background: rgba(102, 126, 234, 0.05);
+            border-radius: 10px;
+        }
+
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-number.red { color: #e74c3c; }
+        .stat-number.green { color: #27ae60; }
+        .stat-number.orange { color: #f39c12; }
+
+        .future-vision {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .future-vision h3 {
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+
+        .future-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .future-card {
+            background: rgba(255,255,255,0.1);
+            padding: 1.8rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .future-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .future-card h4 {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .future-card p {
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+
+        .commitment-section {
+            margin-top: 2.5rem;
+            text-align: center;
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .commitment-section h4 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .commitment-section p {
+            font-size: 1rem;
+            color: #34495e;
+            line-height: 1.6;
+        }
+
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        .nav-dots {
+            position: fixed;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+        }
+
+        .nav-dot {
+            display: block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(102, 126, 234, 0.3);
+            margin: 10px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-dot.active {
+            background: #667eea;
+            transform: scale(1.3);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero .subtitle { font-size: 1.2rem; }
+            .section { padding: 2rem 1rem; }
+            
+            .timeline::after { left: 31px; }
+            .timeline-item { 
+                width: 100%; 
+                padding-left: 70px; 
+                padding-right: 25px;
+                margin-bottom: 0.8rem;
+            }
+            .timeline-item::before { 
+                left: 60px; 
+                border: medium solid white; 
+                border-width: 10px 10px 10px 0; 
+                border-color: transparent white transparent transparent; 
+            }
+            .timeline-item:nth-child(even) { left: 0%; }
+            .timeline-item:nth-child(even)::after { left: 15px; }
+            
+            .presente-content {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .media-gallery {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+                padding: 0;
+            }
+            
+            .future-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .nav-dots { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Dots -->
+    <div class="nav-dots">
+        <span class="nav-dot active" data-section="hero"></span>
+        <span class="nav-dot" data-section="historia"></span>
+        <span class="nav-dot" data-section="presente"></span>
+        <span class="nav-dot" data-section="futuro"></span>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <h1>70 Años de Excelencia</h1>
+            <p class="subtitle">Colegio Teófilo Roberto Potes</p>
+            <p>Formando generaciones con valores y conocimiento</p>
+        </div>
+        <div class="scroll-indicator">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                <path d="M7.41 8.84L12 13.42l4.59-4.58L18 10.25l-6 6-6-6z"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Historia Section -->
+    <section class="section" id="historia">
+        <h2>Nuestros Primeros 50 Años</h2>
+        <p style="text-align: center; font-size: 1.1rem; margin-bottom: 2rem; color: #7f8c8d;">
+            Un viaje a través del tiempo para conocer la esencia que forjó nuestra institución
+        </p>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>1954 - Los Cimientos</h3>
+                    <p>El Colegio Teófilo Roberto Potes nació con una visión clara: formar ciudadanos íntegros con sólidos valores morales y académicos. En sus inicios, la institución se caracterizó por su disciplina estricta pero justa, donde el respeto, la responsabilidad y la honestidad eran pilares fundamentales.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>Décadas 60-70 - La Moral y los Valores</h3>
+                    <p>Durante estas décadas, el colegio se distinguió por su enfoque en la formación integral. Los estudiantes recibían educación cívica sólida, participaban en actos patrióticos semanales y desarrollaban un fuerte sentido de pertenencia a la comunidad y al país.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>Estructura Académica Tradicional</h3>
+                    <p>La estructura educativa se basaba en métodos tradicionales pero efectivos. Las aulas eran espacios de respeto mutuo entre docentes y estudiantes, donde la disciplina académica y personal se cultivaba diariamente a través de rutinas bien establecidas.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>Los Uniformes Emblemáticos</h3>
+                    <p>El uniforme representaba orgullo e identidad. Los varones portaban pantalón gris oscuro, camisa blanca y corbata azul marino, mientras las damas llevaban falda plisada azul marino, blusa blanca y medias altas. Cada prenda simbolizaba elegancia y respeto institucional.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="media-gallery">
+            <div class="media-item">
+                <div class="media-placeholder">
+                    <img src="IMG/img6.jpg" alt="Fundación del Colegio 1954" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="media-caption">Construcción de la institución - Los primeros pasos de una gran institución</div>
+            </div>
+
+            <div class="media-item">
+                <div class="media-placeholder">
+                    <img src="IMG/img1.jpg" alt="Uniformes tradicionales" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="media-caption">La elegancia y distinción que nos caracterizó por décadas</div>
+            </div>
+
+            <div class="media-item">
+                <div class="media-placeholder">
+                    <img src="IMG/img4.jpeg" alt="Actos cívicos" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="media-caption">Formación en valores patrios y civismo</div>
+            </div>
+
+            <div class="media-item">
+                <div class="media-placeholder">
+                    <img src="IMG/img3.jpg" alt="Aulas históricas" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="media-caption">Un recorrido por las aulas que vieron nacer grandes sueños</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Presente Section -->
+    <section class="section" id="presente">
+        <h2>Nuestro Presente</h2>
+        
+        <div class="presente-content">
+            <div class="presente-text">
+                <p style="font-size: 1.2rem; color: #34495e; margin-bottom: 2rem;">
+                    Hoy celebramos 70 años de trayectoria, manteniendo nuestros valores fundacionales mientras nos adaptamos a los desafíos del siglo XXI.
+                </p>
+                
+                <h3 style="color: #667eea; margin-bottom: 1.5rem;">Logros Actuales</h3>
+                
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number red">15,000+</div>
+                        <p>Graduados exitosos</p>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number green">95%</div>
+                        <p>Ingreso universitario</p>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number orange">50+</div>
+                        <p>Reconocimientos académicos</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="presente-text">
+                <h3 style="color: #667eea; margin-bottom: 1.5rem;">Innovación Actual</h3>
+                <p style="margin-bottom: 1rem;">
+                    Implementamos metodologías modernas sin perder nuestra esencia tradicional, incorporando tecnología educativa y programas de desarrollo integral.
+                </p>
+                <p style="margin-bottom: 1rem;">
+                    Nuestros estudiantes participan activamente en olimpiadas académicas, proyectos de investigación y programas de responsabilidad social.
+                </p>
+                <p>
+                    El compromiso con la excelencia académica y la formación en valores sigue siendo nuestro sello distintivo.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Futuro Section -->
+    <section class="section" id="futuro">
+        <h2>Visión 2040: Los Próximos 15 Años</h2>
+        
+        <div class="future-vision">
+            <h3>Imaginamos un Teófilo Roberto Potes transformado pero fiel a sus raíces</h3>
+            <p style="font-size: 1.1rem; margin: 1rem 0;">
+                Hacia el 2040, nuestro colegio será un referente nacional en innovación educativa, 
+                manteniendo los valores que nos han distinguido por siete décadas.
+            </p>
+        </div>
+
+        <div class="future-grid">
+            <div class="future-card">
+                <h4>🚀 Campus Inteligente</h4>
+                <p>Edificios sostenibles con tecnología IoT, aulas holográficas y espacios de aprendizaje adaptativos que responden a las necesidades individuales de cada estudiante.</p>
+            </div>
+
+            <div class="future-card">
+                <h4>🌐 Educación Híbrida Global</h4>
+                <p>Conexiones virtuales con instituciones internacionales, intercambios digitales y programas de doble titulación que preparen ciudadanos del mundo.</p>
+            </div>
+
+            <div class="future-card">
+                <h4>🧬 Laboratorios del Futuro</h4>
+                <p>Espacios de biotecnología, robótica avanzada e inteligencia artificial donde los estudiantes desarrollen soluciones para los desafíos globales.</p>
+            </div>
+
+            <div class="future-card">
+                <h4>🎭 Centro Cultural Expandido</h4>
+                <p>Un complejo artístico y cultural que sirva a toda la comunidad, con teatro, galerías digitales y estudios de producción multimedia.</p>
+            </div>
+
+            <div class="future-card">
+                <h4>💡 Incubadora de Startups</h4>
+                <p>Un espacio donde estudiantes y graduados desarrollen empresas innovadoras, fomentando el emprendimiento y la creatividad desde temprana edad.</p>
+            </div>
+
+            <div class="future-card">
+                <h4>🌱 Campus Verde</h4>
+                <p>Instalaciones 100% sostenibles con energía renovable, huertos urbanos y programas ambientales que formen líderes en sostenibilidad.</p>
+            </div>
+        </div>
+
+        <div class="commitment-section">
+            <h4>Nuestro Compromiso Futuro</h4>
+            <p>
+                Mantendremos los valores de respeto, disciplina y excelencia académica que nos han caracterizado, 
+                mientras abrazamos la innovación tecnológica y pedagógica para formar líderes del mañana. 
+                El uniforme evolucionará hacia diseños más cómodos y funcionales, pero conservará la elegancia 
+                y el sentido de pertenencia que nos identifica.
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <h3>70 Años Formando el Futuro</h3>
+        <p>Colegio Teófilo Roberto Potes • 1954-2024 • Tradición, Excelencia e Innovación</p>
+        <p style="margin-top: 1rem; opacity: 0.8;">
+            "Donde cada estudiante encuentra su camino hacia la grandeza"
+        </p>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation dots
+        document.querySelectorAll('.nav-dot').forEach(dot => {
+            dot.addEventListener('click', function() {
+                const section = document.getElementById(this.dataset.section);
+                section.scrollIntoView({ behavior: 'smooth' });
+                
+                document.querySelectorAll('.nav-dot').forEach(d => d.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Update active dot on scroll
+        window.addEventListener('scroll', () => {
+            const sections = ['hero', 'historia', 'presente', 'futuro'];
+            let current = '';
+
+            sections.forEach(section => {
+                const element = document.getElementById(section);
+                const rect = element.getBoundingClientRect();
+                if (rect.top <= 300) {
+                    current = section;
+                }
+            });
+
+            document.querySelectorAll('.nav-dot').forEach(dot => {
+                dot.classList.remove('active');
+                if (dot.dataset.section === current) {
+                    dot.classList.add('active');
+                }
+            });
+        });
+
+        // Add entrance animations on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe timeline items and media items
+        document.querySelectorAll('.timeline-item, .media-item, .future-card').forEach(item => {
+            item.style.opacity = '0';
+            item.style.transform = 'translateY(30px)';
+            item.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(item);
+        });
+
+        // Add click interactions to media items
+        document.querySelectorAll('.media-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const caption = this.querySelector('.media-caption').textContent;
+                alert(`Próximamente: ${caption}\n\nEsta funcionalidad permitirá ver imágenes y videos en alta resolución.`);
+            });
+        });
+    </script>
+</body>
+</html>
